@@ -1,0 +1,29 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Local settings and secrets (copy .env.example)
+.env
+# Large or private artefacts (never commit faces or model weights)
+/data/
+/models/
+/cache/
+/runs/
+/gallery/
+/people/
+*.onnx
+*.zip
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+.DS_Store
+*.log
+paper/main_anonymous.pdf

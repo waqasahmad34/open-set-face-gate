@@ -1,0 +1,50 @@
+[project]
+name = "facegate"
+version = "0.1.0"
+description = "Quality-gated open-set face recognition with real-time unknown-person alerting"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Waqas Ahmad" }]
+requires-python = ">=3.11"
+dependencies = [
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pyyaml>=6.0.5",
+    "requests>=2.34.2",
+    "scikit-image>=0.26.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "tqdm>=4.70.2",
+]
+
+[project.scripts]
+# One command with sub-commands: `uv run facegate --help`
+facegate = "facegate.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
+ignore = ["N806", "N803", "N812"] # allow math-style names such as X, M
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# LaTeX and Markdown templates contain long literal lines.
+"src/facegate/eval/paper.py" = ["E501"]

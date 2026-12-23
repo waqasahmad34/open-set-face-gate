@@ -1,0 +1,25 @@
+# Video demo (uv run facegate demo). Videos: Intel sample-videos, CC BY 4.0.
+config: configs/calibrated.yaml        # validation-calibrated thresholds from `facegate evaluate`
+video_dir: data/videos                 # downloaded here from GitHub on first run
+enrol_video: face-demographics-walking.mp4
+test_video: face-demographics-walking-and-pause.mp4
+frame_step: 2                          # process every 2nd frame (6 fps), as a CPU-only camera would
+# Track ids in the enrolment clip (deterministic) -> neutral labels.
+# runs/demo/enrolled_gallery.jpg shows which faces were enrolled.
+enrol_tracks:
+  3: Staff_A
+  11: Staff_B
+  22: Staff_C
+  37: Staff_D
+compare_without_gate: results/metrics.json   # also run with the gate off (tau from E4 no_gate)
+# Ground truth for the main track of each person in the test clip, checked by eye
+# on the annotated video (used only for the report table).
+test_truth:
+  7: Staff_A
+  20: Staff_B
+  44: Staff_C
+  63: Staff_D
+  30: Visitor_1
+  45: Visitor_2
+  55: Visitor_3
+still_time_s: 58.5                     # frame used for results/demo/demo_comparison.jpg

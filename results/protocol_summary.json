@@ -1,0 +1,10 @@
+{
+ "lfw_identities": 5749,
+ "lfw_images": 13233,
+ "gallery_identities": 610,
+ "gallery_images": 1220,
+ "val_mated_probes": 984,
+ "val_nonmated_probes": 1000,
+ "test_mated_probes": 970,
+ "test_nonmated_probes": 1000
+}

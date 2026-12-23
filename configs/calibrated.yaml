@@ -1,0 +1,19 @@
+# Written by `facegate evaluate`: thresholds chosen on validation identities.
+model:
+  pack: buffalo_l
+  det_size: 640
+  det_threshold: 0.5
+gate:
+  quality: learned
+  quality_model: results/quality_model_r50.joblib
+  min_quality: 0.472608
+  min_eye_distance: 0.0
+  max_abs_yaw: 1000000000.0
+  min_det_score: 0.0
+decision:
+  tau: 0.309112
+alert:
+  min_unknown_frames: 5
+  cooldown_frames: 300
+  telegram: false
+  out_dir: runs/alerts

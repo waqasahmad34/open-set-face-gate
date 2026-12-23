@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Simulated camera passes (30 frames each). FA/1k: false alerts per 1000 passes of known people. Str.: share of strangers alerted (\%).}
+\label{tab:track}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l rr r rr}
+\toprule
+ & \multicolumn{2}{c}{LFW R50} & LFW MBF & \multicolumn{2}{c}{TinyFace R50} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-6}
+Policy & FA/1k & Str. & FA/1k & FA/1k & Str. \\
+\midrule
+No gate, $N{=}1$ & 364 & 100.0 & 639 & 422 & 99.8 \\
+No gate, $N{=}5$ & 144 & 99.8 & 301 & 409 & 99.8 \\
+Gate, $N{=}1$ & 111 & 98.9 & 264 & 297 & 88.9 \\
+Gate, $N{=}5$ & 38 & 96.9 & 89 & 287 & 88.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,37 @@
+# Default settings for experiments and the live demo.
+# Values marked "calibrated" are overwritten by `facegate evaluate`
+# (see configs/calibrated.yaml); do not hand-tune them on test data.
+
+model:
+  pack: buffalo_l      # buffalo_l = SCRFD-10G + ArcFace ResNet-50; buffalo_s = MobileFaceNet
+  det_size: 320        # LFW images are 250x250; use 640 for webcam frames
+  det_threshold: 0.5
+  threads: 0           # 0 = ONNX Runtime default
+
+gate:
+  quality: learned     # none | norm | learned
+  quality_model: results/quality_model_r50.joblib
+  min_eye_distance: 10.0
+  max_abs_yaw: 0.6
+  min_det_score: 0.5
+
+decision:
+  tau: 0.3             # calibrated
+
+alert:
+  min_unknown_frames: 5
+  cooldown_frames: 300
+  telegram: false      # set true and export TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID
+  out_dir: runs/alerts
+
+data:
+  root: data
+  cache: cache
+  seed: 0
+  min_images_known: 4
+  gallery_per_id: 2
+  max_probes_per_id: 4
+  n_unknown: 2000
+  variants: 5
+  sweep_per_class: 200
+  backbones: [r50, mbf]

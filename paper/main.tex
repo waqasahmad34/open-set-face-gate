@@ -1,0 +1,44 @@
+% Quality-Gated Open-Set Face Recognition with Tracked Unknown-Person Alerting
+% IEEE two-column A4 conference format (SIU 2027: max. 4 pages, double-blind).
+%
+% Build:  latexmk -pdf main.tex            (with the author name)
+%         latexmk -pdf main_anonymous.tex  (double-blind submission version, e.g. SIU 2027)
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{cite}
+
+\newif\ifanonymous
+% Named by default; main_anonymous.tex defines \ANONYMOUSVERSION.
+\ifdefined\ANONYMOUSVERSION\anonymoustrue\else\anonymousfalse\fi
+
+% All numbers in the paper are generated from results/metrics.json by
+% scripts/paper_numbers.py, so text and tables cannot drift from the results.
+\input{generated/numbers.tex}
+
+\begin{document}
+
+\title{Quality-Gated Open-Set Face Recognition\\with Tracked Unknown-Person Alerting}
+
+\ifanonymous
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Affiliation withheld for double-blind review}}
+\else
+\author{\IEEEauthorblockN{Waqas Ahmad}}
+\fi
+
+\maketitle
+
+\input{sections/abstract.tex}
+\input{sections/body.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
