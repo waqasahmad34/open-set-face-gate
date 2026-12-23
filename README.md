@@ -287,11 +287,6 @@ paper/              IEEE-format paper (LaTeX)
 - `docs/report.md` / `docs/report.pdf`: the full project report (research
   question, motivation, data, method, setup, results, interpretation,
   limitations, references).
-- `paper/main.pdf`: the 4-page IEEE paper by Waqas Ahmad. Build with
-  `cd paper && latexmk -pdf main.tex`. For a double-blind venue such as
-  SİU 2027, build `main_anonymous.tex` instead.
-- Paper numbers and tables are generated (`paper/generated/`), never typed by
-  hand. See `docs/submission_checklist.md`.
 
 ---
 
