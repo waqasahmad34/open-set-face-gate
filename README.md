@@ -1,7 +1,5 @@
 # Quality-Gated Open-Set Face Recognition with Real-Time Unknown-Person Alerting
 
-**Author:** Waqas Ahmad · Course: Advanced Artificial Intelligence, 2026–2027
-
 A camera-based system that recognises enrolled people and raises an alert when
 it sees someone who is not enrolled. Before any face is judged, a **quality
 gate** decides whether the face is clear enough to be trusted. Faces that fail
