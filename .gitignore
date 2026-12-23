@@ -16,6 +16,7 @@ __pycache__/
 *.onnx
 *.zip
 # LaTeX build files
+/paper/
 paper/*.aux
 paper/*.log
 paper/*.bbl
